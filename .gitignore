@@ -1,0 +1,19 @@
+# 构建产物
+target/
+GradeManager.war
+*.class
+WebContent/WEB-INF/classes/
+
+# 日志
+logs/
+*.log
+
+# IDE / Eclipse
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+
+# 本机临时文件
+c.txt
