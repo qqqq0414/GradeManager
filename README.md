@@ -87,10 +87,14 @@ WebContent/
 
 ## 四、配对部署验证
 
-本项目已由搭档 **ZJH** 在 **Ubuntu 22.04.5（JDK 11.0.33 / Tomcat 9.0.124 / MySQL 8.0.46）** 中独立部署成功：从 `git clone` 开始按 [DEPLOY.md](DEPLOY.md) 操作，未登录我的机器、未改动源码，`./build.sh` 生成 6.7MB 的 `GradeManager.war` 后投入 `webapps`，用环境变量 `GRADE_DB_URL / GRADE_DB_USER / GRADE_DB_PASSWORD` 注入连接信息，登录 `teacher01` 后成绩录入、统计分析、成绩预警三页均正常。
+本项目已由搭档 **潘华美** 在 **Windows 11 24H2（JDK 1.8.0_504 / Tomcat 9.0.121 / MySQL 8.0.46，端口 18095）** 中独立部署成功：
+从 `git clone` 开始按 [DEPLOY.md](DEPLOY.md) 操作，未登录开发机、未改动仓库源码，
+`mvn clean package` 打出 `GradeManager.war` 后投入 `webapps`，
+用环境变量 `GRADE_DB_URL / GRADE_DB_USER / GRADE_DB_PASSWORD` 注入连接信息，
+登录 `teacher01` 后成绩录入、统计分析、成绩预警三页均正常。
 
-- 部署记录：`docs/partner-deploy.md`（搭档侧 clone、构建、自检终端记录）
-- 卡点：仅 1 处——`DEPLOY.md` 默认端口 8080 在其机器被占用，按其「故障分支 1」改为 18095 后一次通过，未再提问。
+- 部署记录：`docs/partner-deploy.md`（搭档侧部署环境、执行步骤、四项自检与卡点）
+- 卡点：仅 1 处——`DEPLOY.md` 默认端口 8080 在其机器被占用，按其「故障分支 1」改为 18095（SHUTDOWN 改 18096）后一次通过，未再提问。
 
 ## 五、常见问题
 1. **404**: 确认页面链接均为 `${pageContext.request.contextPath}` 前缀
